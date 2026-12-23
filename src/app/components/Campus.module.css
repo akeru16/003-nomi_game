@@ -1,0 +1,150 @@
+.board,
+.play {
+  border: 2px solid #242039;
+  border-radius: 22px;
+  padding: clamp(14px, 3vw, 28px);
+  box-shadow: 4px 5px #242039;
+  background: #fff;
+  overflow-wrap: anywhere;
+  color: #242039;
+  line-height: 1.65;
+}
+.board {
+  max-width: 860px;
+  margin: 1rem auto 3rem;
+  scroll-margin-top: 120px;
+}
+.top,
+.tabs,
+.mine form,
+.switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.top {
+  justify-content: space-between;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+.top a,
+.mine a,
+.empty a,
+.play a {
+  font-weight: 800;
+  color: #a40054;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.board button,
+.play button {
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0.55rem 0.85rem;
+  background: #efedf4;
+  color: inherit;
+}
+.switch {
+  background: #f3f1f8;
+  padding: 5px;
+  border-radius: 32px;
+  margin: 1rem 0;
+}
+.switch button {
+  flex: 1;
+  padding: 0.6rem 0.1rem;
+  background: transparent;
+  font-size: clamp(0.84rem, 3vw, 1rem);
+}
+.switch button[aria-pressed='true'],
+.mine button {
+  background: #27223c;
+  color: white;
+}
+.tabs button {
+  font-size: 0.9rem;
+}
+.tabs button[aria-pressed='true'] {
+  background: #ffdc41;
+}
+.note,
+.mine p,
+.play p {
+  font-size: 0.85rem;
+  margin: 0.65rem 0;
+  color: #514d64;
+}
+.empty,
+.play {
+  background: #fff8df;
+  text-align: center;
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border-radius: 16px;
+}
+.empty h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #eee;
+  font-weight: 750;
+}
+.row b {
+  text-align: center;
+  font-size: 1.25rem;
+}
+.row strong {
+  color: #b00059;
+}
+.row a,
+.row small {
+  display: block;
+}
+.row small,
+.row details a {
+  font-weight: 500;
+  color: #655d76;
+}
+.board summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.mine {
+  background: #f4f1ff;
+  border-radius: 15px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.mine input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #817795;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+.more {
+  display: block;
+  margin: 1rem auto;
+}
+.play button {
+  background: #bc005d;
+  color: white;
+  padding: 0.65rem 1.3rem;
+}
+.play button:disabled {
+  background: #275c51;
+  cursor: default;
+}
+.play a {
+  font-size: 0.9rem;
+}

@@ -10,16 +10,46 @@ create table public.game_submissions (
 );
 alter table public.game_submissions enable row level security;
 revoke all on public.game_submissions from public, anon, authenticated;
-create function public.submit_game(p_title text, p_description text, p_rules text[], p_tags text[])
+create schema nomi_internal;
+revoke all on schema nomi_internal from public, anon, authenticated;
+grant usage on schema nomi_internal to anon, authenticated;
+
+-- Only this fixed insert needs owner rights. Submissions may be anonymous.
+create function nomi_internal.enqueue_game(p_title text, p_description text, p_rules text[], p_tags text[])
 returns void language sql security definer set search_path = '' as $$
   insert into public.game_submissions(title, description, rules, tags)
   values (p_title, p_description, p_rules, p_tags);
 $$;
+revoke all on function nomi_internal.enqueue_game(text,text,text[],text[]) from public;
+grant execute on function nomi_internal.enqueue_game(text,text,text[],text[]) to anon, authenticated;
+
+create function public.submit_game(p_title text, p_description text, p_rules text[], p_tags text[])
+returns void language sql security invoker set search_path = '' as $$
+  select nomi_internal.enqueue_game(p_title,p_description,p_rules,p_tags);
+$$;
 revoke all on function public.submit_game(text,text,text[],text[]) from public;
 grant execute on function public.submit_game(text,text,text[],text[]) to anon, authenticated;
-commit;
+-- Newly created queue is empty. Check access as the same role used by the site.
+set local role anon;
+select public.submit_game('nomi-smoke-test', '受付テスト', array['準備','終了'], array['簡単']);
+reset role;
 
--- 運営用。内容を確認し、承認する投稿のIDで 123 を置換して以下だけ実行。
--- with approved as (delete from public.game_submissions where id = 123 returning *)
--- insert into public.games(title, description, rules, tags)
--- select title, description, rules, tags from approved;
+do $$
+begin
+  if (select count(*) from public.game_submissions where title = 'nomi-smoke-test') <> 1 then
+    raise exception 'Anonymous submission failed';
+  end if;
+  if exists (
+    select 1 from (values ('anon'), ('authenticated')) as roles(role_name)
+    where has_table_privilege(role_name, 'public.game_submissions', 'SELECT,INSERT,UPDATE,DELETE')
+       or not has_function_privilege(role_name, 'public.submit_game(text,text,text[],text[])', 'EXECUTE')
+  ) then
+    raise exception 'Unexpected submission permissions';
+  end if;
+  delete from public.game_submissions where title = 'nomi-smoke-test';
+end $$;
+notify pgrst, 'reload schema';
+commit;
+select 'Submission checks passed' as result;
+
+-- 大学名・人数を含む承認手順は campus.sql 末尾を参照。

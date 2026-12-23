@@ -182,4 +182,17 @@
     border: none;
     text-decoration: underline;
     cursor: pointer;
-}
+}.container{justify-content:flex-start;padding:1.5rem 1rem;overflow-wrap:anywhere}
+.title{font-size:clamp(1.6rem,6vw,2.3rem);color:#bd005a}
+.subtitle{margin-bottom:1rem}
+.filters{padding:1rem;border:2px solid #29223d;border-radius:22px;margin-bottom:1rem;background:#fff9df;min-width:0;line-height:2}
+.filters summary{cursor:pointer;font-size:.9rem}
+.chips{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;margin:.75rem 0}
+.chips button{background:white;color:#282238;border:1px solid #282238;border-radius:24px;padding:.5rem .85rem;font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:#282238;color:white}
+.wheelContainer{min-height:230px;height:auto;margin:1rem auto;max-width:100%}
+.spinner{margin:auto;width:175px;height:175px}
+.spinBtn{font-size:1.1rem;padding:1rem 2.5rem}
+.goBtn{background:#006d96}
+.resultCard{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.resultCard,.spinning{animation:none}}

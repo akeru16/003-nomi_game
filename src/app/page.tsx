@@ -1,3 +1,4 @@
+import { Campus } from './components/Campus';
 import GoogleAdSense from "./components/GoogleAdSense";
 import AdSense from "./components/AdSense";
 import guide from './guide/guide.module.css';
@@ -41,6 +42,7 @@ export default async function Home({ searchParams }: HomeProps) {
   const filteredGames = allGames.filter(game => {
     // 1. Keyword Check
     const matchesKeyword = !searchQuery ||
+      (game.university || '').toLowerCase().includes(searchQuery) ||
       game.title.toLowerCase().includes(searchQuery) ||
       game.description.toLowerCase().includes(searchQuery) ||
       game.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery));
@@ -98,7 +100,7 @@ export default async function Home({ searchParams }: HomeProps) {
     <div className={styles.container}>
       <HeroSection searchQuery={searchQuery || (selectedTags.length > 0 ? 'tags' : undefined)} />
 
-      {/* Feature / Game List Preview */}
+      {!searchQuery && !selectedTags.length && <Campus games={allGames} />}
       <section id="games" className={styles.gamesSection}>
         <div className={styles.tabContainer}>
           <Link
@@ -162,6 +164,7 @@ export default async function Home({ searchParams }: HomeProps) {
                   )}
                   <div className={styles.rowTitle}>
                     {game.title}
+                    {game.university && <small className={styles.summary}>🏫 {game.university}</small>}
                     <small className={styles.summary}>{game.description}</small>
                   </div>
                   <div className={styles.rowStats}>
@@ -216,9 +219,9 @@ export default async function Home({ searchParams }: HomeProps) {
           <Link href="/tools/dice">🎲 サイコロ<span>出た目の数だけ言葉をつないで架空のサークル名を作ろう。3なら「深夜・プリン・研究会」。次の人は活動内容を一言で！</span></Link>
           <Link href="/tools/kings">👑 王様ゲーム<span>王様が二つの番号を選んで即興漫才。「片方が宇宙人、もう片方が通訳」など、役を決めて15秒。見学も自由に。</span></Link>
         </div>
-        <h2>地元では、どう遊ぶ？</h2>
-        <p>同じ名前でも、地域が変われば掛け声も違うはず。人数、最初のひとこと、一巡の例を添えて、あなたの遊び方を教えてください。</p>
-        <Link href="/post">登録なしでローカルルールを投稿する →</Link>
+        <h2>あなたの大学の定番は？</h2>
+        <p>初めての人にも30秒で伝わるゲームを募集中。人数、最初のひとこと、一巡の例を添えて、あなたの遊び方を教えてください。</p>
+        <Link href="/post">登録なしでゲームを投稿する →</Link>
         <p>20歳未満の飲酒は禁止です。飲酒を罰にせず、失敗した人が次のお題を決めるルールで楽しもう。</p>
       </section>
       {!Object.keys(params).length && <><GoogleAdSense /><AdSense /></>}

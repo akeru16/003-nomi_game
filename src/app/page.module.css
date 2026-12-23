@@ -370,3 +370,9 @@
   .rowTitle {flex-basis: 75%; margin-right: 0; overflow-wrap: anywhere;}
   .rowStats {width: 100%; justify-content: flex-end; margin-top: .5rem;}
 }
+.hero {padding:2rem .5rem;gap:1.2rem}
+.heroTitle {font-size:clamp(1.36rem,5.9vw,2.55rem);letter-spacing:-.04em}
+.heroTitleSub {color:#c70064}
+.heroSubtitle {font-size:1rem;margin-bottom:1.4rem}
+.heroImage {max-width:min(65vw,380px)}
+@media(max-width:600px){.heroActions .actionBtn{font-size:.95rem;padding:.85rem 1rem}.heroActions{gap:.6rem}}

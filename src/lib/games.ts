@@ -5,6 +5,9 @@ import { supabase } from './supabase';
 export interface Game {
     id: number;
     edited?: boolean;
+    university?: string | null;
+    min_players?: number | null;
+    max_players?: number | null;
     title: string;
     description: string;
     rules: string[];
