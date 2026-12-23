@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 // Per-browser storage (no login required)
 const FAVORITES_KEY = 'nomigame_favorites';
-const VOTES_KEY = 'nomigame_votes';
+const VOTES_KEY = 'nomigame_votes_v2';
 
 export type Vote = 'like' | 'dislike';
 

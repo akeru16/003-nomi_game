@@ -314,7 +314,7 @@ export function Play({ game }: { game: Game }) {
       </button>
       <p role="status">
         {state === 'error'
-          ? '送信できませんでした。端末の保存設定や通信を確認してください。'
+          ? '送信できませんでした。連続報告を控え、時間をおいて再度お試しください。'
           : '1日1回。今日のルーレットから外れます。'}
       </p>
       <Link href="/#ranking">ランキングを見る</Link>　

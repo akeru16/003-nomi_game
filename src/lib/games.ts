@@ -17,8 +17,6 @@ export interface Game {
     views: number;
     weekly_likes: number;
     tags: string[];
-    posted_by?: string;
-    author_name?: string;
     created_at: string;
 }
 
@@ -77,19 +75,6 @@ export async function getGameById(id: number) {
         return null;
     }
 
-    // Fetch author name if posted_by exists
-    if (data.posted_by) {
-        const { data: profile } = await supabase
-            .from('profiles')
-            .select('name')
-            .eq('id', data.posted_by)
-            .single();
-
-        if (profile) {
-            (data as Game).author_name = profile.name;
-        }
-    }
-
     return withEdition(data as Game);
 }
 
@@ -102,16 +87,14 @@ export async function incrementViews(gameId: number) {
     }
 }
 
-// Apply a like/dislike change (previous vote is tracked per browser)
-export async function applyVote(gameId: number, prev: 'like' | 'dislike' | null, next: 'like' | 'dislike' | null) {
-    if (prev === next) return;
-
-    const calls: string[] = [];
-    if (prev) calls.push(prev === 'like' ? 'decrement_likes' : 'decrement_dislikes');
-    if (next) calls.push(next === 'like' ? 'increment_likes' : 'increment_dislikes');
-
-    for (const fn of calls) {
-        const { error } = await supabase.rpc(fn, { game_id: gameId });
-        if (error) throw error;
-    }
+// The database derives the previous vote from this game's random browser token.
+export async function applyVote(gameId: number, next: 'like' | 'dislike' | null) {
+    const key = 'nomi-ballot-' + gameId;
+    const token = localStorage.getItem(key) || crypto.randomUUID();
+    localStorage.setItem(key, token);
+    const { data, error } = await supabase.rpc('cast_vote', {
+        p_game: gameId, p_token: token, p_choice: next === 'like' ? 1 : next === 'dislike' ? -1 : 0
+    }).single<{upvotes:number; downvotes:number}>();
+    if (error || !data) throw error;
+    return data;
 }

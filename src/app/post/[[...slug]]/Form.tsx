@@ -41,9 +41,9 @@ export default function Form() {
       .filter(Boolean);
     const tags = data.getAll('tags').map(String);
     setDraft('');
-    if (!title || !read('description') || rules.length < 2 || !tags.length) {
+    if (!title || !read('description') || rules.length > 30 || rules.length < 2 || !tags.length) {
       setMessage(
-        'ゲーム名と紹介文、2行以上の手順、タグを1つ以上入力してください。',
+        'ゲーム名と紹介文、2〜30行の手順、タグを1つ以上入力してください。',
       );
       return;
     }
@@ -59,6 +59,14 @@ export default function Form() {
         p_rules: rules,
         p_tags: tags,
       });
+      if (error?.code === 'PT429') {
+        setMessage('この回線からの投稿が集中しています。1時間ほど待ってから再度お試しください。');
+        return;
+      }
+      if (error?.code === 'PT409') {
+        setMessage('同じタイトルと手順の原稿をすでに受け付けています。');
+        return;
+      }
       if (error) throw error;
       setDone(true);
     } catch {

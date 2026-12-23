@@ -59,18 +59,5 @@ export async function getGameByIdServer(id: number) {
         return null;
     }
 
-    // Fetch author name if posted_by exists
-    if (data.posted_by) {
-        const { data: profile } = await supabase
-            .from('profiles')
-            .select('name')
-            .eq('id', data.posted_by)
-            .single();
-
-        if (profile) {
-            (data as Game).author_name = profile.name;
-        }
-    }
-
     return withEdition(data as Game);
 }

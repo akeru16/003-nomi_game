@@ -44,9 +44,6 @@ export default function GameDetailClient({ game }: GameDetailClientProps) {
                     <GameStats gameId={game.id} likes={game.likes} dislikes={game.dislikes} views={game.views} />
                     <div className={styles.metaInfo}>
                         <div className={styles.date}>{new Date(game.created_at).toLocaleDateString('ja-JP')} 投稿</div>
-                        {game.posted_by && (
-                            <div className={styles.author}>👤 投稿者: {game.author_name || '名無しさん'}</div>
-                        )}
                     </div>
                 </div>
             </div>
