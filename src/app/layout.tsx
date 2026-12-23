@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import GoogleAdSense from "./components/GoogleAdSense";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nomi-game.work'),
@@ -13,9 +11,6 @@ export const metadata: Metadata = {
   authors: [{ name: "のみげーむ" }],
   creator: "のみげーむ",
   publisher: "のみげーむ",
-  alternates: {
-    canonical: '/',
-  },
   formatDetection: {
     email: false,
     address: false,
@@ -79,7 +74,6 @@ export default function RootLayout({
         />
         <meta name="google-adsense-account" content="ca-pub-3972183234429369" />
 
-        <GoogleAdSense />
       </head>
       <body>
         <Header />

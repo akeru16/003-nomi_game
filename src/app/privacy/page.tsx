@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <section style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>1. 個人情報の利用目的</h2>
         <p>
-          当サイトでは、お問い合わせや記事へのコメントの際、名前やメールアドレス等の個人情報を入力いただく場合がございます。<br />
+          当サイトでは、メールでのお問い合わせや投稿の際、名前やメールアドレス等の個人情報を入力いただく場合がございます。<br />
           取得した個人情報は、お問い合わせに対する回答や必要な情報を電子メール等でご連絡する場合に利用させていただくものであり、これらの目的以外では利用いたしません。
         </p>
       </section>
@@ -28,12 +28,9 @@ export default function PrivacyPage() {
       </section>
 
       <section style={{ marginBottom: '2rem' }}>
-        <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>3. アクセス解析ツールについて</h2>
-        <p>
-          当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。<br />
-          このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しております。<br />
-          このトラフィックデータは匿名で収集されており、個人を特定するものではありません。
-        </p>
+        <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>3. 投稿と端末内の保存について</h2>
+        <p>投稿原稿は掲載確認のためにSupabaseに保存し、確認後にゲーム名・地域・本文・タグを公開します。メールアドレスは公開しません。削除のご相談はお問い合わせ先へお願いします。</p>
+        <p>お気に入りや投票履歴はブラウザのローカルストレージに保存します。ブラウザでサイトデータを消去すると、端末内の記録も消えます。</p>
       </section>
 
       <p style={{ marginTop: '3rem', fontSize: '0.9rem', color: '#666' }}>

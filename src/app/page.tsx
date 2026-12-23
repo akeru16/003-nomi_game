@@ -1,4 +1,7 @@
-import Image from 'next/image';
+import GoogleAdSense from "./components/GoogleAdSense";
+import AdSense from "./components/AdSense";
+import guide from './guide/guide.module.css';
+import { plans } from './guide/plans';
 import Link from 'next/link';
 
 export const runtime = 'edge';
@@ -12,10 +15,20 @@ interface HomeProps {
   searchParams: Promise<{ q?: string; tags?: string; sort?: string; limit?: string }>;
 }
 
+export async function generateMetadata({ searchParams }: HomeProps) {
+  const params = await searchParams;
+  return Object.keys(params).length ? { robots: { index: false, follow: true } } : { alternates: { canonical: '/' } };
+}
+
 export default async function Home({ searchParams }: HomeProps) {
-  const { q, tags: tagsParam, sort = 'popular', limit: limitParam } = await searchParams;
+  const params = await searchParams;
+  const first = (value?: string | string[]) => Array.isArray(value) ? value[0] : value;
+  const q = first(params.q);
+  const tagsParam = first(params.tags);
+  const sort = first(params.sort) || 'popular';
+  const limitParam = first(params.limit);
   const searchQuery = q?.toLowerCase() || '';
-  const limit = limitParam ? parseInt(limitParam) : 10;
+  const limit = Math.max(10, Number.parseInt(limitParam || '10', 10) || 10);
 
   // Parse tags from comma-separated string
   const selectedTags = tagsParam ? tagsParam.split(',') : [];
@@ -25,10 +38,11 @@ export default async function Home({ searchParams }: HomeProps) {
   const allGames = await getGames({ sortBy });
 
   // Filter games client-side for now (keyword and tags)
-  let filteredGames = allGames.filter(game => {
+  const filteredGames = allGames.filter(game => {
     // 1. Keyword Check
     const matchesKeyword = !searchQuery ||
       game.title.toLowerCase().includes(searchQuery) ||
+      game.description.toLowerCase().includes(searchQuery) ||
       game.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery));
 
     // 2. Tags Check (Must have ALL selected tags)
@@ -76,7 +90,7 @@ export default async function Home({ searchParams }: HomeProps) {
     if (q) params.set('q', q);
     if (tagsParam) params.set('tags', tagsParam);
     if (sort) params.set('sort', sort);
-    params.set('limit', '100');
+    params.set('limit', String(limit + 20));
     return `/?${params.toString()}`;
   };
 
@@ -148,6 +162,7 @@ export default async function Home({ searchParams }: HomeProps) {
                   )}
                   <div className={styles.rowTitle}>
                     {game.title}
+                    <small className={styles.summary}>{game.description}</small>
                   </div>
                   <div className={styles.rowStats}>
                     <span className={styles.statItem} title={`${game.likes} いいね`}>
@@ -185,47 +200,28 @@ export default async function Home({ searchParams }: HomeProps) {
         </div>
       </section>
 
-      {/* About Section for SEO and AdSense Content Value */}
-
-
-      {/* Enhanced SEO Content Section */}
-      <section className={styles.seoSection} style={{ marginTop: '2rem', padding: '2rem', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-        <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', borderLeft: '4px solid #FFD700', paddingLeft: '0.75rem' }}>
-          幹事さん必見！盛り上がる飲み会ゲームの決定版
-        </h3>
-        <p style={{ lineHeight: '1.8', color: '#555', marginBottom: '1.5rem' }}>
-          飲み会や合コン、パーティーで「次は何して遊ぼう？」と困ったことはありませんか？
-          のみげーむなら、人数やシチュエーションに合わせた最適なゲームが必ず見つかります。
-          少人数でじっくり楽しめる心理戦から、大人数でワイワイ盛り上がるアクションゲームまで、
-          独自のタグ検索で簡単に見つけることができます。
-        </p>
-
-        <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', borderLeft: '4px solid #FFD700', paddingLeft: '0.75rem' }}>
-          評価とお気に入りで、みんなの人気ゲームがわかる
-        </h3>
-        <p style={{ lineHeight: '1.8', color: '#555', marginBottom: '1.5rem' }}>
-          各ゲームには👍・👎で評価をつけられ、人気ランキングや急上昇ランキングに反映されます。<br />
-          気になったゲームは❤️でお気に入りに追加しておけば、次の飲み会ですぐに見返せます。<br />
-          登録やログインは不要。スマホひとつで、今すぐ遊べるゲームが見つかります。
-        </p>
-
-        <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', borderLeft: '4px solid #FFD700', paddingLeft: '0.75rem' }}>
-          掲載ゲームの種類
-        </h3>
-        <ul style={{ lineHeight: '1.8', color: '#555', paddingLeft: '1.5rem', marginBottom: '1.5rem' }}>
-          <li><strong>定番系</strong>：山手線ゲーム、たけのこニョッキ、第一印象ゲームなど、誰でもすぐに楽しめる安心のゲーム</li>
-          <li><strong>リズム系</strong>：ピンポンパンゲーム、ほうれん草ゲーム、炙りカルビゲームなど、テンポよく進む爽快なゲーム</li>
-          <li><strong>心理戦系</strong>：マイノリティゲームなど、会話や駆け引きで相手を出し抜く知的ゲーム</li>
-          <li><strong>ユニーク系</strong>：モッツァレラチーズゲーム、マンションゲームなど、個性的で盛り上がること間違いなしのゲーム</li>
-          <li><strong>便利なWebツール</strong>：王様ゲームやトランプ機能（キングスカップ、ハイアンドローなどに最適）など、アプリ不要でブラウザですぐに使えるツールも充実！画面上部の「ツール」メニューから選んで遊べます。</li>
-        </ul>
-
-        <p style={{ fontSize: '0.9rem', color: '#888', marginTop: '2rem', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
-          ※当サイトは、楽しいお酒の場をサポートするための情報サイトです。
-          未成年の飲酒、一気飲みなどの危険な行為、強要行為は絶対に行わないでください。
-          ルールとマナーを守って、楽しく遊びましょう。
-        </p>
+      <section className={guide.board}>
+        <h2>新歓・合宿のゲーム早見表</h2>
+        <p>人数と席の雰囲気で選べる、のみげーむのオリジナル企画。進行台本とお題をその場で開けます。</p>
+        <div className={guide.grid}>
+          {plans.map(p => <Link key={p.id} href={'/guide#' + p.id}>
+            {p.size} ・ {p.time}<br />{p.title} →
+            <span>{p.intro}</span>
+          </Link>)}
+        </div>
+        <h2>スマホをテーブルの真ん中に</h2>
+        <div className={guide.grid}>
+          <Link href="/tools/metronome">⏱ メトロノーム<span>山手線ゲームは毎分80拍から。2拍で答えて2拍で手拍子。全員が一周できたら10拍ずつ上げよう。</span></Link>
+          <Link href="/tools/cards">🃏 トランプ<span>次のカードが赤か黒か、せーので予想。全員で合計10回当てるまでに何枚かかる？ 1枚につきチームで1回答。</span></Link>
+          <Link href="/tools/dice">🎲 サイコロ<span>出た目の数だけ言葉をつないで架空のサークル名を作ろう。3なら「深夜・プリン・研究会」。次の人は活動内容を一言で！</span></Link>
+          <Link href="/tools/kings">👑 王様ゲーム<span>王様が二つの番号を選んで即興漫才。「片方が宇宙人、もう片方が通訳」など、役を決めて15秒。見学も自由に。</span></Link>
+        </div>
+        <h2>地元では、どう遊ぶ？</h2>
+        <p>同じ名前でも、地域が変われば掛け声も違うはず。人数、最初のひとこと、一巡の例を添えて、あなたの遊び方を教えてください。</p>
+        <Link href="/post">登録なしでローカルルールを投稿する →</Link>
+        <p>20歳未満の飲酒は禁止です。飲酒を罰にせず、失敗した人が次のお題を決めるルールで楽しもう。</p>
       </section>
-    </div >
+      {!Object.keys(params).length && <><GoogleAdSense /><AdSense /></>}
+    </div>
   );
 }

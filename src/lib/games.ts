@@ -1,8 +1,10 @@
+import { withEdition } from '@/data/editions';
 import { supabase } from './supabase';
 
 // Game type for database
 export interface Game {
     id: number;
+    edited?: boolean;
     title: string;
     description: string;
     rules: string[];
@@ -56,7 +58,7 @@ export async function getGames(options?: {
         return [];
     }
 
-    return data || [];
+    return ((data || []) as Game[]).map(withEdition);
 }
 
 // Fetch a single game by ID
@@ -85,7 +87,7 @@ export async function getGameById(id: number) {
         }
     }
 
-    return data;
+    return withEdition(data as Game);
 }
 
 // Update game views

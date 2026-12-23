@@ -1,3 +1,4 @@
+import { withEdition } from '@/data/editions';
 import { createServerClient } from './supabase-server';
 import { Game } from './games';
 
@@ -41,7 +42,7 @@ export async function getGamesServer(options?: {
         return [];
     }
 
-    return data || [];
+    return ((data || []) as Game[]).map(withEdition);
 }
 
 // Fetch a single game by ID (Server-side)
@@ -71,5 +72,5 @@ export async function getGameByIdServer(id: number) {
         }
     }
 
-    return data as Game;
+    return withEdition(data as Game);
 }

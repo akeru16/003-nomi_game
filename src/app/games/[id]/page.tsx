@@ -11,7 +11,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;
-    const game = await getGameByIdServer(parseInt(id));
+    if (!/^[1-9]\d{0,9}$/.test(id)) notFound();
+    const game = await getGameByIdServer(Number(id));
 
     if (!game) {
         return {
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return {
         title: `${game.title} - のみげーむ`,
-        description: game.description.substring(0, 160) + '...', // Truncate description
+        description: game.description.slice(0, 160),
+        alternates: { canonical: `/games/${game.id}` },
         openGraph: {
             title: `${game.title} - のみげーむ`,
             description: game.description,
@@ -33,53 +35,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function GameDetailPage({ params }: PageProps) {
     const { id } = await params;
-    const game = await getGameByIdServer(parseInt(id));
+    if (!/^[1-9]\d{0,9}$/.test(id)) notFound();
+    const game = await getGameByIdServer(Number(id));
 
     if (!game) {
         notFound();
     }
 
-    const totalRatings = game.likes + game.dislikes;
-
-    // JSON-LD for SoftwareApplication / Game
-    const jsonLd: any = {
+    const jsonLd = {
         '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
+        '@type': 'Game',
         name: game.title,
-        applicationCategory: 'GameApplication',
-        operatingSystem: 'Any',
         description: game.description,
-        offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'JPY'
-        },
-        author: {
-            '@type': 'Person',
-            name: game.author_name || 'Unknown'
-        }
+        gameItem: game.materials,
+        url: `https://nomi-game.work/games/${game.id}`
     };
-
-    if (totalRatings > 0) {
-        // Calculate score from 1.0 to 5.0 based on like ratio
-        // 100% likes = 5.0, 0% likes = 1.0
-        const score = 1 + (4 * (game.likes / totalRatings));
-
-        // Only show rating if it's 3.0+ OR if it has 100+ views (popular games show rating regardless)
-        if (score >= 3.0 || game.views >= 100) {
-            jsonLd.aggregateRating = {
-                '@type': 'AggregateRating',
-                ratingValue: score.toFixed(1),
-                ratingCount: totalRatings.toString()
-            };
-        }
-    }
 
     return (
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
             />
             <GameDetailClient game={game} />
         </>

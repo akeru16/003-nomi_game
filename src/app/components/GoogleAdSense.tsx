@@ -1,19 +1,8 @@
 'use client';
 
 import Script from "next/script";
-import { usePathname } from "next/navigation";
 
 export default function GoogleAdSense() {
-    const pathname = usePathname();
-
-    // Whitelist: AdSense strict mode
-    // Only allow ads on Home page for policy safety.
-    const isAllowed = pathname === '/';
-
-    if (!isAllowed) {
-        return null;
-    }
-
     if (!process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID) {
         return null;
     }

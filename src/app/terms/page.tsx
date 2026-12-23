@@ -12,6 +12,10 @@ export default function TermsPage() {
             <h1 style={{ fontSize: '2rem', marginBottom: '2rem', borderBottom: '2px solid #eee', paddingBottom: '0.5rem' }}>免責事項・利用規約</h1>
 
             <section style={{ marginBottom: '2rem' }}>
+                <h2>ゲームの投稿について</h2>
+                <p>自分の言葉で、掲載する権利のある内容を投稿してください。投稿者は当サイトでの掲載と、読みやすさや安全性のための編集を許可するものとします。個人情報、転載、差別、性的な強要、飲酒を罰にする内容、危険行為や宣伝を含む投稿は掲載できません。運営の判断で非掲載または削除することがあります。</p>
+            </section>
+            <section style={{ marginBottom: '2rem' }}>
                 <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>免責事項</h2>
                 <p>
                     当サイトからのリンクやバナーなどで移動したサイトで提供される情報、サービス等について一切の責任を負いません。<br />
@@ -25,7 +29,7 @@ export default function TermsPage() {
                 <p>
                     当サイトで掲載している文章や画像などにつきましては、無断転載することを禁止します。<br />
                     当サイトは著作権の侵害を目的とするものではありません。使用している版権物の知的所有権はそれぞれの著作者・団体に帰属しております。<br />
-                    著作権や肖像権に関して問題がありましたら、<Link href="/contact" style={{ color: '#0070f3', textDecoration: 'underline' }}>お問い合わせフォーム</Link>よりご連絡ください。迅速に対応いたします。
+                    著作権や肖像権に関して問題がありましたら、<Link href="/contact" style={{ color: '#0070f3', textDecoration: 'underline' }}>お問い合わせ先</Link>よりご連絡ください。迅速に対応いたします。
                 </p>
             </section>
 

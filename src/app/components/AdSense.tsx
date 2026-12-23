@@ -1,55 +1,26 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-interface AdSenseProps {
-    adSlot: string;
-    adFormat?: 'auto' | 'fluid' | 'rectangle' | 'vertical' | 'horizontal';
-    fullWidthResponsive?: boolean;
-    style?: React.CSSProperties;
-}
+export default function AdSense() {
+    const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT;
+    const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+    const ad = useRef<HTMLModElement>(null);
 
-export default function AdSense({
-    adSlot,
-    adFormat = 'auto',
-    fullWidthResponsive = true,
-    style = { display: 'block' }
-}: AdSenseProps) {
     useEffect(() => {
-        try {
-            // Push ad to AdSense
-            ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
-        } catch (error) {
-            console.error('AdSense error:', error);
-        }
+        if (!ad.current || ad.current.dataset.requested) return;
+        const google = window as Window & { adsbygoogle?: object[] };
+        ad.current.dataset.requested = 'true';
+        (google.adsbygoogle ??= []).push({});
     }, []);
 
-    // During development, show placeholder
-    if (process.env.NODE_ENV === 'development') {
-        return (
-            <div style={{
-                border: '2px dashed #ccc',
-                padding: '20px',
-                textAlign: 'center',
-                backgroundColor: '#f5f5f5',
-                color: '#666',
-                margin: '20px 0',
-                ...style
-            }}>
-                <p>📢 AdSense広告枠</p>
-                <small>本番環境で表示されます</small>
-            </div>
-        );
-    }
-
+    if (!slot || !/^\d+$/.test(slot) || !client || process.env.NODE_ENV !== 'production') return null;
     return (
-        <ins
-            className="adsbygoogle"
-            style={style}
-            data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}
-            data-ad-slot={adSlot}
-            data-ad-format={adFormat}
-            data-full-width-responsive={fullWidthResponsive.toString()}
-        />
+        <aside aria-label="広告" style={{margin:'3rem auto', textAlign:'center', color:'#666'}}>
+            <small>広告</small>
+            <ins ref={ad} className="adsbygoogle" style={{display:'block'}}
+                data-ad-client={client} data-ad-slot={slot}
+                data-ad-format="auto" data-full-width-responsive="true" />
+        </aside>
     );
 }

@@ -6,6 +6,8 @@ const Footer = () => {
     return (
         <footer className={styles.footer}>
             <div className={styles.links}>
+                <Link href="/post">ゲームを投稿</Link>
+                <Link href="/guide">人数別ガイド</Link>
                 <Link href="/about">のみげーむについて</Link>
                 <Link href="/terms">利用規約</Link>
                 <Link href="/privacy">プライバシーポリシー</Link>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: 'のみげーむについて - のみげーむ',
-    description: '「のみげーむ」は、飲み会やパーティーで盛り上がるゲームを集めたアーカイブサイトです。',
+    description: '「のみげーむ」は、飲み会やパーティーで盛り上がるゲームを集めた投稿掲示板です。',
 };
 
 export default function AboutPage() {
@@ -14,7 +14,7 @@ export default function AboutPage() {
             <section style={{ marginBottom: '3rem' }}>
                 <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>🍻 このサイトは何？</h2>
                 <p>
-                    「のみげーむ」は、日本中の飲み会ゲームやパーティーゲームを集めた、国内最大級のゲーム・データベースおよびコミュニティサイトです。<br />
+                    「のみげーむ」は、日本中の飲み会ゲームやパーティーゲームを集めた、登録なしで投稿できる掲示板です。<br />
                     誰もが知っている定番のメジャーなゲームから、特定の地域やグループだけで流行っている超マイナーなゲームまで、ありとあらゆる「遊び」を網羅し、後世に残していくことを目指しています。<br />
                     <br />
                     <strong>【サイトの目的】</strong><br />

@@ -69,6 +69,7 @@ const Header = () => {
             🔍
           </button>
 
+          <Link href="/post" className={styles.toolsMenuBtn}>投稿</Link>
           {/* Favorites */}
           <Link href="/favorites" className={styles.favoritesBtn} aria-label="お気に入り">
             ❤️<span className={styles.favoritesLabel}>お気に入り</span>

@@ -37,8 +37,8 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                         <span className={styles.heroTitleSub}>もっと楽しく。</span>
                     </h1>
                     <p className={styles.heroSubtitle}>
-                        「のみげーむ」は、みんなで盛り上がる飲み会ゲームのまとめサイト。<br />
-                        あなたの知らない新しいゲームに出会えるかも？
+                        日本中の飲み会ゲームを集める、みんなの掲示板。<br />
+                        サークルの定番も、地元だけの掛け声も、登録なしで投稿しよう。
                     </p>
                     <div className={styles.heroActions}>
                         {/* Primary Button opens Modal */}
@@ -49,11 +49,13 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                             飲みゲーを探す
                         </button>
 
-                        <Link href="/random">
-                            <button className={`${styles.actionBtn} ${styles.secondaryBtn}`}>
-                                ランダムで選ぶ
-                            </button>
-                        </Link>
+                        <Link href="/post" className={`${styles.actionBtn} ${styles.secondaryBtn}`}>ゲームを投稿</Link>
+                    </div>
+                    <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginTop:'1rem',fontWeight:700}}>
+                        <Link href="/random">🔀 おまかせ</Link>
+                        <Link href="/guide">人数で選ぶ</Link>
+                        <Link href="/tools/metronome">⏱ リズム</Link>
+                        <Link href="/tools/cards">🃏 トランプ</Link>
                     </div>
                 </div>
             </section>
