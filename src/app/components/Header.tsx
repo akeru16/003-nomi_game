@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Header.module.css';
+import {catalog} from '../tools/catalog';
 import SearchModal from './SearchModal';
 
 const Header = () => {
@@ -31,6 +32,7 @@ const Header = () => {
           <div className={styles.toolsMenuContainer}>
             <button
               className={styles.toolsMenuBtn}
+              aria-expanded={toolsOpen}
               onClick={() => setToolsOpen(!toolsOpen)}
             >
               🛠️ ツール ▼
@@ -40,18 +42,11 @@ const Header = () => {
               <>
                 <div className={styles.toolsDropdownOverlay} onClick={() => setToolsOpen(false)} />
                 <div className={styles.toolsDropdown}>
-                  <Link href="/tools/dice" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
-                    <span className={styles.toolIcon}>🎲</span> サイコロ
-                  </Link>
-                  <Link href="/tools/cards" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
-                    <span className={styles.toolIcon}>🃏</span> トランプ
-                  </Link>
-                  <Link href="/tools/kings" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
-                    <span className={styles.toolIcon}>👑</span> 王様ゲーム
-                  </Link>
-                  <Link href="/tools/metronome" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
-                    <span className={styles.toolIcon}>⏱️</span> メトロノーム
-                  </Link>
+                  <Link href="/tools" className={styles.toolItem} onClick={() => setToolsOpen(false)}>🛠️ 道具箱一覧</Link>
+                  {catalog.map(([path,icon,name])=><Link key={path} href={'/tools/'+path} className={styles.toolItem} onClick={()=>setToolsOpen(false)}>
+                    <span className={styles.toolIcon}>{icon}</span> {name}
+                  </Link>)}
+                  <Link href="/#ai" className={styles.toolItem} onClick={()=>setToolsOpen(false)}>✦ AIくじ</Link>
                   <Link href="/random" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
                     <span className={styles.toolIcon}>🔀</span> ランダム
                   </Link>

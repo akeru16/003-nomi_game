@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
 
     // Tool pages
-    const tools = ['/tools/dice', '/tools/cards', '/tools/kings', '/tools/metronome'].map((route) => ({
+    const tools = ['/tools', '/tools/teams', '/tools/score', '/tools/topics', '/tools/timer', '/tools/dice', '/tools/cards', '/tools/kings', '/tools/metronome'].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date().toISOString(),
         changeFrequency: 'monthly' as const,

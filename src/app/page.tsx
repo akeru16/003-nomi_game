@@ -1,4 +1,5 @@
 import { Campus } from './components/Campus';
+import AiDraw from './components/AiDraw';
 import GoogleAdSense from "./components/GoogleAdSense";
 import AdSense from "./components/AdSense";
 import guide from './guide/guide.module.css';
@@ -100,7 +101,7 @@ export default async function Home({ searchParams }: HomeProps) {
     <div className={styles.container}>
       <HeroSection searchQuery={searchQuery || (selectedTags.length > 0 ? 'tags' : undefined)} />
 
-      {!searchQuery && !selectedTags.length && <Campus games={allGames} />}
+      {!searchQuery && !selectedTags.length && <><AiDraw/><Campus games={allGames} /></>}
       <section id="games" className={styles.gamesSection}>
         <div className={styles.tabContainer}>
           <Link

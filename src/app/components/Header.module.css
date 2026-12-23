@@ -193,3 +193,5 @@
         margin-left: 0.3rem;
     }
 }
+.toolsDropdown{max-height: min(65dvh,540px);overflow-y:auto;overscroll-behavior:contain;min-width:204px}
+@media (max-width:480px){.toolsDropdown{position:fixed;top:130px;max-height:calc(100dvh - 145px);width:min(90vw,320px)}}

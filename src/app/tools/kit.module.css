@@ -1,0 +1,144 @@
+.shell {
+  max-width: 800px;
+  padding: 2rem 1rem;
+  margin: auto;
+  text-align: center;
+  line-height: 1.75;
+  color: #27223c;
+}
+.shell h1 {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin: 0.6rem 0;
+}
+.shell a {
+  font-weight: 800;
+  color: #a50052;
+}
+.shell p {
+  font-size: 0.96rem;
+  color: #554f66;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.grid a,
+.panel,
+.tile {
+  border: 2px solid #27223c;
+  border-radius: 20px;
+  padding: 1.25rem;
+  background: white;
+  box-shadow: 3px 4px #27223c;
+}
+.grid a {
+  text-align: left;
+}
+.grid a:nth-child(4n + 1),
+.tile:nth-child(odd) {
+  background: #fff7d6;
+}
+.grid a:nth-child(4n + 2),
+.tile:nth-child(even) {
+  background: #eff9ff;
+}
+.grid a:nth-child(4n + 3) {
+  background: #fff0f6;
+}
+.grid a:nth-child(4n) {
+  background: #f2edff;
+}
+.grid a:hover {
+  transform: translateY(-3px);
+}
+.grid h2 {
+  font-size: 1.25rem;
+  color: #27223c;
+}
+.panel {
+  margin: 1.5rem auto;
+  max-width: 640px;
+}
+.panel button,
+.panel select,
+.panel input {
+  border: 1px solid #c6bfd5;
+  border-radius: 25px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #f5f3fa;
+  color: #27223c;
+  margin: 0.3rem;
+  cursor: pointer;
+}
+.panel button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.panel button[aria-pressed='true'] {
+  background: #ffdf56;
+  border-color: #29233c;
+}
+.panel .primary {
+  background: #b9005c;
+  border: 0;
+  color: white;
+  padding: 0.75rem 1.45rem;
+}
+.panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.panel strong {
+  display: block;
+  margin: 1rem auto;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.panel .clock {
+  font-size: clamp(3rem, 14vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  color: #b70059;
+}
+.panel .tile {
+  padding: 0.7rem;
+  box-shadow: none;
+}
+.panel .tile strong {
+  margin: 0;
+}
+.tile b {
+  display: block;
+}
+.panel input {
+  max-width: 14em;
+  width: 85%;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+  cursor: text;
+}
+.panel input[type='checkbox'] {
+  width: auto;
+}
+.panel .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.panel .tile button {
+  padding: 0.4rem;
+  margin: 0.15rem;
+}
+@media (max-width: 365px) {
+  .panel {
+    padding: 0.7rem;
+  }
+  .panel .tile {
+    padding: 0.4rem;
+  }
+}

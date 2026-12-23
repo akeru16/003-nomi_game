@@ -52,6 +52,8 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                         <Link href="/post" className={`${styles.actionBtn} ${styles.secondaryBtn}`}>ゲームを投稿</Link>
                     </div>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginTop:'1rem',fontWeight:700}}>
+                        <Link href="/#ai">✦ AIくじ</Link>
+                        <Link href="/tools">🛠️ 道具箱</Link>
                         <Link href="/random">🎰 ルーレット</Link>
                         <Link href="/#ranking">🏆 大学対抗</Link>
                         <Link href="/guide">人数で選ぶ</Link>
