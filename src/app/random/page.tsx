@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { getGames, type Game } from '@/lib/games';
-import { played, players } from '@/lib/campus';
+import { played, players } from '@/lib/players';
 import s from './page.module.css';
 
 export default function RandomPage() {
@@ -112,7 +112,7 @@ export default function RandomPage() {
             checked={repeat}
             onChange={(e) => setRepeat(e.target.checked)}
           />{' '}
-          今日「遊んだ」ゲームも含める
+          今日の抽選から外したゲームも含める
         </label>
         <details>
           <summary>ランキングから絞り込む</summary>
@@ -163,7 +163,7 @@ export default function RandomPage() {
               人数とジャンルをリセット
             </button>
           )}
-          <Link href="/guide">人数別ガイドで探す →</Link>
+          <Link href="/#games">掲示板で探す →</Link>
         </div>
       ) : (
         <>

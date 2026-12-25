@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styles from '../../guide/guide.module.css';
+import styles from './post.module.css';
 import Form from './Form';
 
 export const runtime = 'edge';

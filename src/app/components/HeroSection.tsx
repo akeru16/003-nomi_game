@@ -33,12 +33,12 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                 </div>
                 <div className={styles.heroContent}>
                     <h1 className={styles.heroTitle}>
-                        <span className={styles.heroTitleMain}>日本一、飲み会が</span>
-                        <span className={styles.heroTitleSub}>面白い大学はどこだ。</span>
+                        <span className={styles.heroTitleMain}>飲みゲーを探す。</span>
+                        <span className={styles.heroTitleSub}>みんなにシェアする。</span>
                     </h1>
                     <p className={styles.heroSubtitle}>
                         日本中の飲み会ゲームを集める、みんなの掲示板。<br />
-                        登録なしで投稿。遊ばれるたびに投稿大学に1点！
+                        地元の定番も、仲間と作ったゲームも、登録なしで投稿できます。
                     </p>
                     <div className={styles.heroActions}>
                         {/* Primary Button opens Modal */}
@@ -52,11 +52,8 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                         <Link href="/post" className={`${styles.actionBtn} ${styles.secondaryBtn}`}>ゲームを投稿</Link>
                     </div>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginTop:'1rem',fontWeight:700}}>
-                        <Link href="/#ai">✦ AIくじ</Link>
                         <Link href="/tools">🛠️ 道具箱</Link>
                         <Link href="/random">🎰 ルーレット</Link>
-                        <Link href="/#ranking">🏆 大学対抗</Link>
-                        <Link href="/guide">人数で選ぶ</Link>
                         <Link href="/tools/metronome">⏱ リズム</Link>
                         <Link href="/tools/cards">🃏 トランプ</Link>
                     </div>

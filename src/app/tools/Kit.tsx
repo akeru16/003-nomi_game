@@ -360,7 +360,6 @@ export default function Kit({
           }[tool]
         }
       </div>
-      <Link href="/#ai">✦ ひみつの飲みゲーくじ →</Link>
     </div>
   );
 }

@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { getGames } from '../../lib/games';
 import type { Game } from '../../lib/games';
 import { useFavorites } from '../../lib/localStore';
-import { AiCard } from '../components/AiDraw';
-import { aiGames } from '@/data/aiGames';
 import styles from './page.module.css';
 
 export default function FavoritesPage() {
@@ -27,7 +25,6 @@ export default function FavoritesPage() {
     return <div className={styles.container}>読み込み中...</div>;
   }
 
-  const aiSaved = aiGames.filter((game) => favorites.includes(game.id));
   const favoriteGames = allGames.filter((game) => favorites.includes(game.id));
 
   return (
@@ -39,9 +36,6 @@ export default function FavoritesPage() {
 
       <div className={styles.content}>
         <div className={styles.gameList}>
-          {aiSaved.map((game) => (
-            <AiCard key={game.id} game={game} />
-          ))}
           {gamesLoading ? (
             <p>掲示板のゲームを読み込み中…</p>
           ) : favoriteGames.length > 0 ? (
@@ -58,7 +52,7 @@ export default function FavoritesPage() {
                 </div>
               </Link>
             ))
-          ) : aiSaved.length ? null : (
+          ) : (
             <div className={styles.emptyState}>
               <p>まだお気に入りのゲームがありません</p>
               <Link href="/" className={styles.browseBtn}>
@@ -66,9 +60,6 @@ export default function FavoritesPage() {
               </Link>
             </div>
           )}
-          <Link href="/#ai" className={styles.browseBtn}>
-            ✦ ひみつの飲みゲーくじへ
-          </Link>
         </div>
       </div>
     </div>

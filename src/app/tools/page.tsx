@@ -20,7 +20,6 @@ export default function Tools() {
           </Link>
         ))}
       </div>
-      <Link href="/#ai">✦ ひみつの飲みゲーくじ →</Link>
     </div>
   );
 }

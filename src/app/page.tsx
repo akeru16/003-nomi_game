@@ -1,9 +1,5 @@
-import { Campus } from './components/Campus';
-import AiDraw from './components/AiDraw';
 import GoogleAdSense from "./components/GoogleAdSense";
 import AdSense from "./components/AdSense";
-import guide from './guide/guide.module.css';
-import { plans } from './guide/plans';
 import Link from 'next/link';
 
 export const runtime = 'edge';
@@ -43,7 +39,6 @@ export default async function Home({ searchParams }: HomeProps) {
   const filteredGames = allGames.filter(game => {
     // 1. Keyword Check
     const matchesKeyword = !searchQuery ||
-      (game.university || '').toLowerCase().includes(searchQuery) ||
       game.title.toLowerCase().includes(searchQuery) ||
       game.description.toLowerCase().includes(searchQuery) ||
       game.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery));
@@ -101,7 +96,6 @@ export default async function Home({ searchParams }: HomeProps) {
     <div className={styles.container}>
       <HeroSection searchQuery={searchQuery || (selectedTags.length > 0 ? 'tags' : undefined)} />
 
-      {!searchQuery && !selectedTags.length && <><AiDraw/><Campus games={allGames} /></>}
       <section id="games" className={styles.gamesSection}>
         <div className={styles.tabContainer}>
           <Link
@@ -165,7 +159,6 @@ export default async function Home({ searchParams }: HomeProps) {
                   )}
                   <div className={styles.rowTitle}>
                     {game.title}
-                    {game.university && <small className={styles.summary}>🏫 {game.university}</small>}
                     <small className={styles.summary}>{game.description}</small>
                   </div>
                   <div className={styles.rowStats}>
@@ -204,27 +197,7 @@ export default async function Home({ searchParams }: HomeProps) {
         </div>
       </section>
 
-      <section className={guide.board}>
-        <h2>新歓・合宿のゲーム早見表</h2>
-        <p>人数と席の雰囲気で選べる、のみげーむのオリジナル企画。進行台本とお題をその場で開けます。</p>
-        <div className={guide.grid}>
-          {plans.map(p => <Link key={p.id} href={'/guide#' + p.id}>
-            {p.size} ・ {p.time}<br />{p.title} →
-            <span>{p.intro}</span>
-          </Link>)}
-        </div>
-        <h2>スマホをテーブルの真ん中に</h2>
-        <div className={guide.grid}>
-          <Link href="/tools/metronome">⏱ メトロノーム<span>山手線ゲームは毎分80拍から。2拍で答えて2拍で手拍子。全員が一周できたら10拍ずつ上げよう。</span></Link>
-          <Link href="/tools/cards">🃏 トランプ<span>次のカードが赤か黒か、せーので予想。全員で合計10回当てるまでに何枚かかる？ 1枚につきチームで1回答。</span></Link>
-          <Link href="/tools/dice">🎲 サイコロ<span>出た目の数だけ言葉をつないで架空のサークル名を作ろう。3なら「深夜・プリン・研究会」。次の人は活動内容を一言で！</span></Link>
-          <Link href="/tools/kings">👑 王様ゲーム<span>王様が二つの番号を選んで即興漫才。「片方が宇宙人、もう片方が通訳」など、役を決めて15秒。見学も自由に。</span></Link>
-        </div>
-        <h2>あなたの大学の定番は？</h2>
-        <p>初めての人にも30秒で伝わるゲームを募集中。人数、最初のひとこと、一巡の例を添えて、あなたの遊び方を教えてください。</p>
-        <Link href="/post">登録なしでゲームを投稿する →</Link>
-        <p>20歳未満の飲酒は禁止です。飲酒を罰にせず、失敗した人が次のお題を決めるルールで楽しもう。</p>
-      </section>
+      <p style={{textAlign:'center',margin:'2rem auto',fontSize:'.9rem'}}>20歳未満の飲酒は禁止です。飲酒の強要はせず、参加は自由に。</p>
       {!Object.keys(params).length && <><GoogleAdSense /><AdSense /></>}
     </div>
   );

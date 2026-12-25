@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: '/guide', destination: '/#games', permanent: true }];
+  },
   poweredByHeader: false,
   async headers() {
     return [{

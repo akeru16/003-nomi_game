@@ -46,7 +46,6 @@ const Header = () => {
                   {catalog.map(([path,icon,name])=><Link key={path} href={'/tools/'+path} className={styles.toolItem} onClick={()=>setToolsOpen(false)}>
                     <span className={styles.toolIcon}>{icon}</span> {name}
                   </Link>)}
-                  <Link href="/#ai" className={styles.toolItem} onClick={()=>setToolsOpen(false)}>✦ AIくじ</Link>
                   <Link href="/random" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
                     <span className={styles.toolIcon}>🔀</span> ランダム
                   </Link>

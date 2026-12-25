@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { Game, incrementViews } from '@/lib/games';
 import GameStats from '@/app/components/GameStats';
-import { Play } from '@/app/components/Campus';
+import Play from '@/app/components/Play';
 import ShareButtons from '@/app/components/ShareButtons';
 import { useFavorites } from '@/lib/localStore';
 import styles from './page.module.css';
@@ -52,7 +52,7 @@ export default function GameDetailClient({ game }: GameDetailClientProps) {
                 <Play key={game.id} game={game}/>
                 <section className={styles.section}>
                     <h2 className={styles.sectionTitle}>概要</h2>
-                    {game.edited && <strong>のみげーむ編集版（飲酒なし）</strong>}
+                    {game.edited && <strong>飲酒に関する記述を省略しています</strong>}
                     <p className={styles.description}>{game.description}</p>
                 </section>
 
@@ -81,12 +81,7 @@ export default function GameDetailClient({ game }: GameDetailClientProps) {
                 </section>
 
                 <section className={styles.section}>
-                    <h2 className={styles.sectionTitle}>幹事の進め方メモ</h2>
-                    {game.tags.includes('リズム') || /山手線|ピンポンパン|炙りカルビ/.test(game.title)
-                        ? <p>最初の一周は練習。<Link href="/tools/metronome"><u>メトロノーム</u></Link>を毎分80拍にして、手拍子だけでテンポを合わせてから声を入れよう。</p>
-                        : <p>順番に迷ったら、席順に1〜6の番号を繰り返し振り、<Link href="/tools/dice"><u>サイコロ</u></Link>で最初の人を決めよう。該当者が複数ならじゃんけん、いなければ振り直し。</p>}
-                    <p>飲酒の指示は「次の進行役に交代」に置き換えてください。パスはいつでも自由です。</p>
-                    <Link href="/post"><u>ゲームを投稿</u></Link> ・ <Link href="/guide"><u>人数別ガイド</u></Link> ・ <a href={`mailto:contact@nomi-game.work?subject=掲載内容の確認%20ID${game.id}`}><u>掲載内容を報告</u></a>
+                    <Link href="/post"><u>ゲームを投稿</u></Link> ・ <Link href="/tools"><u>道具箱</u></Link> ・ <a href={`mailto:contact@nomi-game.work?subject=掲載内容の確認%20ID${game.id}`}><u>掲載内容を報告</u></a>
                 </section>
                 <div className={styles.tagsRow}>
                     {game.tags.map(tag => (

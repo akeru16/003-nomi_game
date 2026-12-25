@@ -1,12 +1,10 @@
 'use client';
 
-import { SchoolField } from '../../components/Campus';
-import { schoolName } from '@/lib/campus';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { GAME_TAGS } from '@/data/games';
 import { supabase } from '@/lib/supabase';
-import styles from '../../guide/guide.module.css';
+import styles from './post.module.css';
 
 export default function Form() {
   const [busy, setBusy] = useState(false);
@@ -20,16 +18,10 @@ export default function Form() {
     const data = new FormData(event.currentTarget);
     const read = (key: string) => String(data.get(key) ?? '').trim();
     const title = read('title');
-    const university = schoolName(read('university'));
     const min = Number(read('min'));
     const max = Number(read('max')) || null;
-    if (
-      (max && max < min) ||
-      (university && (university.length < 2 || university.length > 64))
-    ) {
-      setMessage(
-        '人数の範囲と大学名（空欄または2〜64文字）を確認してください。',
-      );
+    if (max && max < min) {
+      setMessage('最多人数は最少人数以上にしてください。');
       return;
     }
     const description = [read('region'), read('description')]
@@ -51,7 +43,7 @@ export default function Form() {
     setMessage('送信中…');
     try {
       const { error } = await supabase.rpc('submit_campus_game', {
-        p_university: university || null,
+        p_university: null,
         p_min: min,
         p_max: max,
         p_title: title,
@@ -76,7 +68,6 @@ export default function Form() {
       setDraft(
         [
           title,
-          university,
           min + '〜' + (max ?? '') + '人',
           description,
           ...rules,
@@ -113,7 +104,6 @@ export default function Form() {
             placeholder="例　山手線ゲーム・逆回り版"
           />
         </label>
-        <SchoolField />
         <div className={styles.grid}>
           <label>
             最少人数
