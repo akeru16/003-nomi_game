@@ -28,6 +28,6 @@ export default function Play({ game }: {game: Game}) {
                 window.dispatchEvent(new Event('played'));
             } catch { alert('このブラウザでは保存できません。'); }
         }}/> 今日の抽選から外す</label>
-        <Link href="/random"><u>ルーレットへ</u></Link>
+        <Link href="/random"><u>ゲーム抽選へ</u></Link>
     </div>;
 }

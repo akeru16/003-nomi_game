@@ -9,7 +9,7 @@ export default function Tools() {
   return (
     <div className={s.shell}>
       <h1>飲み会の道具箱</h1>
-      <p>スマホ1台で使える、幹事のための8つの道具。</p>
+      <p>スマホ1台で使える、幹事のための{catalog.length}種類の道具。</p>
       <div className={s.grid}>
         {catalog.map(([path, icon, name, copy]) => (
           <Link href={'/tools/' + path} key={path}>

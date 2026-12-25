@@ -53,7 +53,7 @@ export default function HeroSection({ searchQuery }: HeroSectionProps) {
                     </div>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginTop:'1rem',fontWeight:700}}>
                         <Link href="/tools">🛠️ 道具箱</Link>
-                        <Link href="/random">🎰 ルーレット</Link>
+                        <Link href="/random">🎰 ゲーム抽選</Link>
                         <Link href="/tools/metronome">⏱ リズム</Link>
                         <Link href="/tools/cards">🃏 トランプ</Link>
                     </div>

@@ -47,7 +47,7 @@ const Header = () => {
                     <span className={styles.toolIcon}>{icon}</span> {name}
                   </Link>)}
                   <Link href="/random" className={styles.toolItem} onClick={() => setToolsOpen(false)}>
-                    <span className={styles.toolIcon}>🔀</span> ランダム
+                    <span className={styles.toolIcon}>🔀</span> ゲーム抽選
                   </Link>
                 </div>
               </>

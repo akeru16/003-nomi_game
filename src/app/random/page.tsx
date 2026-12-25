@@ -70,7 +70,7 @@ export default function RandomPage() {
 
   return (
     <div className={s.container}>
-      <h1 className={s.title}>ゲームルーレット</h1>
+      <h1 className={s.title}>ゲーム抽選</h1>
       <p className={s.subtitle}>人数と気分を選んで、次の一戦へ。</p>
       <fieldset
         className={s.filters}

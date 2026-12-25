@@ -1,3 +1,4 @@
+import { catalog } from './tools/catalog'
 import { MetadataRoute } from 'next'
 import { getGamesServer } from '../lib/games-server'
 
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
 
     // Tool pages
-    const tools = ['/tools', '/tools/teams', '/tools/score', '/tools/topics', '/tools/timer', '/tools/dice', '/tools/cards', '/tools/kings', '/tools/metronome'].map((route) => ({
+    const tools = ['/tools', ...catalog.map(([slug]) => '/tools/' + slug)].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date().toISOString(),
         changeFrequency: 'monthly' as const,
